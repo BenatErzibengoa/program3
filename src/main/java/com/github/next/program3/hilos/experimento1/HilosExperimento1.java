@@ -14,7 +14,7 @@ public class HilosExperimento1 {
 
         // Crear los hilos para cada tarea
         Thread hiloLineal = new Thread(() -> HilosExperimento1.tareaLineal(empezarConHilos));
-        Thread hiloExponencial = new Thread(HilosExperimento1::tareaExponencial);
+        Thread hiloExponencial = new Thread(() -> HilosExperimento1.tareaExponencial());
 
         // Iniciar los hilos
         hiloExponencial.start();
