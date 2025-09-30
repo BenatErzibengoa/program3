@@ -1,6 +1,8 @@
 package com.github.next.program3.swing.jbutton.ejemplotoggle;
 
 import javax.swing.*;
+
+import java.awt.Color;
 import java.awt.event.ActionEvent;
 import java.awt.event.ActionListener;
 
@@ -36,22 +38,22 @@ public class EjemploToggle {
      */
     private static JToggleButton getJToggleButton() {
         // Crea un JToggleButton con el texto "Encendido/Apagado"
-        JToggleButton toggleButton = new JToggleButton("Encendido/Apagado");
+    	JToggleButton toggle = new JToggleButton("OFF");
+    	toggle.setOpaque(true);
+    	toggle.setBackground(Color.RED);
+    	toggle.setForeground(Color.WHITE);
 
-        // Agrega un ActionListener para manejar los cambios de estado del botón
-        toggleButton.addActionListener(new ActionListener() {
-            @Override
-            public void actionPerformed(ActionEvent e) {
-                // Verifica si el botón está seleccionado (encendido) o no (apagado)
-                if (toggleButton.isSelected()) {
-                    System.out.println("Botón encendido");
-                } else {
-                    System.out.println("Botón apagado");
-                }
-            }
-        });
+    	toggle.addActionListener(e -> {
+    	    if (toggle.isSelected()) {
+    	        toggle.setText("ON");
+    	        toggle.setBackground(Color.GREEN.darker());
+    	    } else {
+    	        toggle.setText("OFF");
+    	        toggle.setBackground(Color.RED.darker());
+    	    }
+    	});
 
         // Retorna el JToggleButton configurado
-        return toggleButton;
+        return toggle;
     }
 }
