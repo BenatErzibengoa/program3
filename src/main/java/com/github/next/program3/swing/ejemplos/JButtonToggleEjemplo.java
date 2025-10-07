@@ -1,4 +1,4 @@
-package com.github.next.program3.swing.jbutton.ejemplotoggle;
+package com.github.next.program3.swing.ejemplos;
 
 import javax.swing.*;
 
@@ -6,7 +6,7 @@ import java.awt.Color;
 import java.awt.event.ActionEvent;
 import java.awt.event.ActionListener;
 
-public class EjemploToggle {
+public class JButtonToggleEjemplo {
     public static void main(String[] args) {
         // Crea un nuevo JFrame con el título "JToggleButton Ejemplo"
         JFrame frame = new JFrame("JToggleButton Ejemplo");

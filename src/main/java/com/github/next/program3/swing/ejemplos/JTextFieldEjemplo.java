@@ -1,10 +1,10 @@
-package com.github.next.program3.swing.jtextfield.ejemplo;
+package com.github.next.program3.swing.ejemplos;
 
 import javax.swing.*;
 import javax.swing.event.DocumentEvent;
 import javax.swing.event.DocumentListener;
 
-public class Ejemplo {
+public class JTextFieldEjemplo {
     public static void main(String[] args) {
         // Crea un nuevo JFrame con el título "JTextField Ejemplo"
         JFrame frame = new JFrame("JTextField Ejemplo");

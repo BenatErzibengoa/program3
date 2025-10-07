@@ -1,11 +1,11 @@
-package com.github.next.program3.swing.jpanel.ejemplo;
+package com.github.next.program3.swing.ejemplos;
 
 import javax.swing.*;
 import java.awt.*;
 import java.awt.event.ActionEvent;
 import java.awt.event.ActionListener;
 
-public class Ejemplo {
+public class JPanelEjemplo {
     public static void main(String[] args) {
         // Crea un nuevo JFrame con el título "CardLayout Ejemplo"
         JFrame frame = new JFrame("CardLayout Ejemplo");

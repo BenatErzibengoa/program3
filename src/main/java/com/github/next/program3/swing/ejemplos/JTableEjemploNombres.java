@@ -1,4 +1,4 @@
-package com.github.next.program3.swing.jtable.ejemplo;
+package com.github.next.program3.swing.ejemplos;
 
 import javax.swing.*;
 import javax.swing.event.TableModelEvent;
@@ -6,7 +6,7 @@ import javax.swing.event.TableModelListener;
 import javax.swing.table.DefaultTableModel;
 import java.awt.*;
 
-public class Ejemplo {
+public class JTableEjemploNombres {
     public static void main(String[] args) {
         // Crea un nuevo JFrame con el título "JTable Ejemplo"
         JFrame frame = new JFrame("JTable Ejemplo");

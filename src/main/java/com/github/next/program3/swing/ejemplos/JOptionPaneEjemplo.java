@@ -1,8 +1,8 @@
-package com.github.next.program3.swing.joptionpane.ejemplo;
+package com.github.next.program3.swing.ejemplos;
 
 import javax.swing.*;
 
-public class Ejemplo {
+public class JOptionPaneEjemplo {
     public static void main(String[] args) {
         // Muestra un cuadro de diálogo de confirmación con opciones Sí y No
         int option = JOptionPane.showConfirmDialog(

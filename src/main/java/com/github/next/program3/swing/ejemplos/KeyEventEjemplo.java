@@ -1,4 +1,4 @@
-package com.github.next.program3.swing.keyevent.ejemplo;
+package com.github.next.program3.swing.ejemplos;
 
 import javax.swing.*;
 import javax.swing.table.DefaultTableModel;
@@ -7,7 +7,7 @@ import java.awt.Frame;
 import java.awt.event.KeyAdapter;
 import java.awt.event.KeyEvent;
 
-public class Ejemplo {
+public class KeyEventEjemplo {
     public static void main(String[] args) {
         // Crea un nuevo JFrame con el título "JTable KeyListener Ejemplo"
         JFrame frame = new JFrame("JTable KeyListener Ejemplo");

@@ -1,16 +1,16 @@
-package com.github.next.program3.swing.jframe.ejemplo;
+package com.github.next.program3.swing.ejemplos;
 
 import javax.swing.*;
 import java.awt.event.WindowAdapter;
 import java.awt.event.WindowEvent;
 
-public class Ejemplo {
+public class JFrameEjemplo {
     public static void main(String[] args) {
         // Crea una nueva instancia de JFrame con el título "Mi ventana"
         JFrame frame = new JFrame("Mi ventana");
-
+        
         // Establece el tamaño de la ventana a 400 píxeles de ancho y 300 de alto
-        frame.setSize(400, 300);
+        frame.setSize(500, 1000);
 
         // Define la operación por defecto al cerrar la ventana (salir de la aplicación)
         frame.setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
@@ -23,6 +23,7 @@ public class Ejemplo {
                 System.out.println("La ventana se está cerrando");
             }
         });
+        
 
         // Hace que la ventana sea visible
         frame.setVisible(true);

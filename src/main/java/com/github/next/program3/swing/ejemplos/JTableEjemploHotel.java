@@ -1,10 +1,10 @@
-package com.github.next.program3.swing.jtable.hotel;
+package com.github.next.program3.swing.ejemplos;
 
 import javax.swing.*;
 import java.awt.*;
 import java.awt.print.PrinterException;
 
-public class Hotel {
+public class JTableEjemploHotel {
     public static void main(String[] args) {
         Object[][] inquilinos = {
                 {"Juan", "Pérez", 30, "Perro", 101, false},
