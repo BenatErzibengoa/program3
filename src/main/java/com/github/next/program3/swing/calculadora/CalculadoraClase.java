@@ -13,6 +13,7 @@ import java.awt.Color;
 import java.awt.GridLayout;
 import javax.swing.JButton;
 import java.awt.event.ActionListener;
+import java.util.List;
 import java.awt.event.ActionEvent;
 
 public class CalculadoraClase extends JFrame {
@@ -28,7 +29,7 @@ public class CalculadoraClase extends JFrame {
 	private double num2 = 0;
 	private double resultado = 0;
 	private String operador = "";
-	private boolean nuevaOperacion = true;
+	private boolean terminado = false;
 	// ------------------------
 
 	/**
@@ -83,17 +84,87 @@ public class CalculadoraClase extends JFrame {
         for (String text : botones) {
             JButton button = new JButton(text);
             panel_1.add(button);
-            button.addActionListener(new Controlador());
+            button.addActionListener(new ControladorClase());
         }
 
 	}
 	
-	 private class Controlador implements ActionListener {
+	 private class ControladorClase implements ActionListener {
 	    @Override
 	    public void actionPerformed(ActionEvent e) {
+	    	if(terminado) {
+	    		clear();
+	    	}
+	    	
+	    	JButton botonSeleccionado = (JButton)e.getSource(); // obtener el boton que ha ejecutado el listener
+	    	String valor = botonSeleccionado.getText();			// obtener el texto del boton
+	    	String valorPantalla = textField.getText();			// obtener el texto escrito hasta el momento en pantalla
+
+	    	
+	    	
+	    	if(esNumero(valor) || valor.equals(".")) {
+	    		textField.setText(valorPantalla + valor);		//concatenar string("5", "6" --> "56" // "78", "." --> "78.")
+	    	}else if(esOperador(valor)) {
+	    		num1 = Double.parseDouble(valorPantalla);
+	    		textField.setText("");
+	    		operador = valor;
+	    	}else if(valor.equals("=")) {
+	    		num2 = Double.parseDouble(valorPantalla);
+	    		switch(operador) {
+	    		case "+":
+	    			resultado = num1 + num2;
+	    			break;
+	    		case "-":
+	    			resultado = num1 - num2;
+	    			break;
+	    		case "*":
+	    			resultado = num1 * num2;
+	    			break;
+	    		case "/":
+	    			resultado = num1 / num2;
+	    			break;
+	    		default:
+	    			textField.setText("Error");
+	    		}
+	    		textField.setText(String.valueOf(resultado));
+	    		terminado = true;
+	    	}
 	    	
 	    }
 	 }
+	 
+	 
+	 private void clear() {
+ 		textField.setText("");
+ 		num1 = 0;
+ 		num2 = 0;
+ 		operador = "";
+ 		terminado = false;
+	 }
+	 
+	 public static boolean esNumero(String comando) {
+		 if (comando == null || comando.isEmpty()) { //verificamos por si acaso
+			 return false; 
+		 }
+		 try { 
+			 Integer.parseInt(comando); 
+			 return true; //si no ha dado ningun error significa que es un numero 
+		 } catch (NumberFormatException e) { 
+			 return false; //si salta 'NumerFormatException' es que no es un numero } }
+		 }
+	 }
+	 
+	 
+	 
+	 private boolean esOperador(String valor) {
+		 //Esta otra forma tambien es valida
+		 //return valor.equals("+") || valor.equals("-") || valor.equals("*") || valor.equals("/");
+		 List<String> operadores = List.of("+", "-", "*", "/");
+		 return operadores.contains(valor);
+	 }
+	 
+	 
+	 
 	 
 
 
