@@ -5,7 +5,7 @@ import java.util.ArrayList;
 import java.util.List;
 
 public class Database {
-    private static final String URL = "jdbc:sqlite:usuarios.db";
+	private static final String URL = "jdbc:sqlite:src/main/java/com/github/next/program3/sql/tablasql/usuarios.db";
 
     public static Connection connect() throws SQLException {
         return DriverManager.getConnection(URL);
