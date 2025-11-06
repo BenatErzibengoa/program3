@@ -5,6 +5,8 @@ import java.util.ArrayList;
 import java.util.List;
 
 public class Database {
+	//SOLO VA A FUNCIONAR SI LO EJECUTAIS DESDE PROGRAM3, SI LO COPIAIS Y PEGAIS EN VUESTRO PROYECTO, PONED:
+	// "jdbc:sqlite:usuarios.db"
 	private static final String URL = "jdbc:sqlite:src/main/java/com/github/next/program3/sql/tablasql/usuarios.db";
 
     public static Connection connect() throws SQLException {

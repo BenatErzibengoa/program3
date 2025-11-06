@@ -68,6 +68,13 @@ public class UserManagerFrame extends JFrame {
     //Con este metodo borramos lo que tengamos en el JList, cargamos los usuarios de la base de datos y los añadimos al JList
     private void refreshList() {
         listModel.clear();
+        //!!! MUY IMPORTANTE!!!
+        //Algunos me habeis comentado que .addAll os da error. Esto se debe a que este metodo se introdujo en java a partir 
+        //de una version y que vuestra version es anterior a esa version. Si os pasa eso, reemplazad esa linea con el siguiente codigo:
+        //List<User> usuarios = Database.getUsers();
+        //for (User u: usuarios){
+        //	listModel.addElement(u);
+        //}
         listModel.addAll(Database.getUsers());
     }
 }
