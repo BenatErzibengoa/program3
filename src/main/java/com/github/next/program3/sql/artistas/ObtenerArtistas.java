@@ -6,7 +6,7 @@ import java.sql.ResultSet;
 import java.sql.SQLException;
 import java.sql.Statement;
 
-public class SQLConnect {
+public class ObtenerArtistas {
 	
 	public static void connect() {
 		String url = "jdbc:sqlite:C:/Users/berci/Downloads/chinook.db";

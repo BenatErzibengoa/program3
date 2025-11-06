@@ -6,16 +6,15 @@ import java.sql.ResultSet;
 import java.sql.SQLException;
 import java.sql.Statement;
 
-public class Musica {
+public class CancionesDeArtista {
 
 	public static void connect() {
+		//!!! MUY IMPORTANTE, ESTE ES MI PATH PERO TU TENDRAS QUE INDICAR TU PATH !!!
 		String url = "jdbc:sqlite:C:/Users/berci/Downloads/chinook.db";
 		
 			try {
 				Connection conn = DriverManager.getConnection(url);
-				Statement stmnt = conn.createStatement();
-				//Conseguir 
-				
+				Statement stmnt = conn.createStatement();				
 				ResultSet rs = stmnt.executeQuery(
 						"SELECT Name, Title, AlbumID "
 					  + "FROM TRACKS "
