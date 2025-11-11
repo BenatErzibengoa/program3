@@ -1,0 +1,2 @@
+aliado;robin;100;
+villano;joker;80;gas
