@@ -7,37 +7,28 @@ import java.io.FileWriter;
 import java.io.IOException;
 
 public class Aliado extends Personaje {
-	private String[] equipo = new String[3];
+	private String equipamiento1;
+	private String equipamiento2;
 
 	public Aliado(String nombre, int vida) {
 		super(nombre, vida);
 	}
 
-	public String[] getEquipo() {
-		return equipo;
+	public String getEquipamiento1() {
+		return equipamiento1;
 	}
 
-	public void setEquipo(String[] equipo) {
-		this.equipo = equipo;
+	public void setEquipamiento1(String equipamiento1) {
+		this.equipamiento1 = equipamiento1;
 	}
 
-	public void cargarEquipo() {
-		try (BufferedReader br = new BufferedReader(new FileReader(getNombre() + ".txt"))) {
-			for (int i = 0; i < 3; i++) {
-				equipo[i] = br.readLine();
-			}
-		} catch (IOException e) {
-			equipo = new String[] { "", "", "" };
-		}
+	public String getEquipamiento2() {
+		return equipamiento2;
 	}
 
-	public void guardarEquipo() {
-		try (BufferedWriter bw = new BufferedWriter(new FileWriter(getNombre() + ".txt"))) {
-			for (String eq : equipo) {
-				bw.write(eq + "\n");
-			}
-		} catch (IOException e) {
-			e.printStackTrace();
-		}
+	public void setEquipamiento2(String equipamiento2) {
+		this.equipamiento2 = equipamiento2;
 	}
+
+
 }
