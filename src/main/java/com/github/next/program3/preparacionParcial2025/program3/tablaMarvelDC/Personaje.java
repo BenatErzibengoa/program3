@@ -7,16 +7,13 @@ import java.util.Objects;
 //TODO
 public class Personaje{
 
-	public enum Editorial {
-		MARVEL, DC;
-	}
 
 	private int id;
 	private String nombre;
 	private String email;
-	private Editorial editorial;
+	private String editorial;
 		
-	public Personaje(int id, String nombre, String email, Editorial editorial) {
+	public Personaje(int id, String nombre, String email, String editorial) {
 		super();
 		this.id = id;
 		this.nombre = nombre;
@@ -48,11 +45,11 @@ public class Personaje{
 		this.email = email;
 	}
 
-	public Editorial getEditorial() {
+	public String getEditorial() {
 		return editorial;
 	}
 
-	public void setEditorial(Editorial editorial) {
+	public void setEditorial(String editorial) {
 		this.editorial = editorial;
 	}
 	

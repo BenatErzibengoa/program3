@@ -4,7 +4,6 @@ import java.util.ArrayList;
 import java.util.List;
 import java.util.Objects;
 
-import com.github.next.program3.preparacionParcial2025.program3.tablaMarvelDC.Personaje.Editorial;
 
 
 //Tarea 3 distintas partes del código
@@ -13,11 +12,11 @@ import com.github.next.program3.preparacionParcial2025.program3.tablaMarvelDC.Pe
 public class Comic{
 
 	private int id;
-	private Editorial editorial;
+	private String editorial;
 	private String titulo;
 	private List<Personaje> personajes;
 	
-	public Comic(int id, Editorial editorial, String titulo) {
+	public Comic(int id, String editorial, String titulo) {
 		super();
 		this.id = id;
 		this.editorial = editorial;
@@ -34,11 +33,11 @@ public class Comic{
 		this.id = id;
 	}
 
-	public Editorial getEditorial() {
+	public String getEditorial() {
 		return editorial;
 	}
 
-	public void setEditorial(Editorial editorial) {
+	public void setEditorial(String editorial) {
 		this.editorial = editorial;
 	}
 
