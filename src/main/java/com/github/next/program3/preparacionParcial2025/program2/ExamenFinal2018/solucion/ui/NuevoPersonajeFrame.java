@@ -62,7 +62,7 @@ public class NuevoPersonajeFrame extends JFrame {
 		
 		JComboBox combobox = new JComboBox();
 		combobox.setModel(new DefaultComboBoxModel(new String[] {"Aliado", "Villano"}));
-		combobox.setBounds(240, 146, 31, 22);
+		combobox.setBounds(175, 146, 96, 22);
 		contentPane.add(combobox);
 		
 		JLabel lblNewLabel = new JLabel("Equipo:");
