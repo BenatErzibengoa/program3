@@ -11,11 +11,18 @@ import java.awt.*;
 import java.util.List;
 import java.io.*;
 import java.util.*;
+import java.awt.event.ActionListener;
+import java.awt.event.ActionEvent;
 
 public class PrincipalFrame extends JFrame {
     private JLabel lblNombre, lblVida;
     private JButton btnVer;
     private JPanel panelCentro;
+    private JPanel panelBotones;
+    private JButton btnAñadirPersonaje;
+    private JButton btnEliminarPersonaje;
+    
+    DefaultListModel<Personaje> modelo;
 
     public PrincipalFrame() {
         setTitle("Bienvenido");
@@ -31,9 +38,10 @@ public class PrincipalFrame extends JFrame {
         panelCentro.setLayout(new GridLayout(2, 1, 0, 30));
         
 
-        DefaultListModel<Personaje> modelo = new DefaultListModel<>();
+        modelo = new DefaultListModel<>();
         modelo.addAll(obtenerPersonajes());
         JList<Personaje> listaPersonajes = new JList<>(modelo); 
+
         panelCentro.add(listaPersonajes, BorderLayout.CENTER);
         
         
@@ -54,24 +62,59 @@ public class PrincipalFrame extends JFrame {
         panelDerecha.add(lblNombre);
         panelDerecha.add(lblVida);
         getContentPane().add(panelDerecha, BorderLayout.EAST);
+        
+        panelBotones = new JPanel();
+        panelDerecha.add(panelBotones);
+        
+        btnAñadirPersonaje = new JButton("Añadir Personaje");
+        panelBotones.add(btnAñadirPersonaje);
+        
+        btnEliminarPersonaje = new JButton("Eliminar Personaje");
+        panelBotones.add(btnEliminarPersonaje);
+        
 
 
         btnVer.addActionListener(e -> {
             Personaje p = listaPersonajes.getSelectedValue();
             if (p instanceof Aliado) {
-                EquipamientoFrame frame = new EquipamientoFrame((Aliado)p, this);
+                EquipamientoFrame frame = new EquipamientoFrame((Aliado)p, PrincipalFrame.this);
                 frame.setVisible(true);
                 this.setVisible(false);
-            } else if (p instanceof Villano) {
-            }
+            } 
+        });
+        
+        btnAñadirPersonaje.addActionListener(new ActionListener() {
+        	public void actionPerformed(ActionEvent e) {
+        		NuevoPersonajeFrame frame = new NuevoPersonajeFrame(PrincipalFrame.this);
+        		frame.setVisible(true);
+        		setVisible(false);
+        	}
+        });
+        
+        btnEliminarPersonaje.addActionListener(new ActionListener() {
+        	public void actionPerformed(ActionEvent e) {
+        		//!!!! IMPORTANTE !!!!!
+        		// Para que esto no de error, hay que modificar los listener del jlist
+        		// y hacer una verificacion de que no devuelven null
+        		// ya que al eliminar un personaje del modelo los listeners devuelven
+        		// que el personaje seleccionado es null (cosa que solo pasa al eliminar un personaje)
+        		int i = listaPersonajes.getSelectedIndex();
+        		if(i != -1) {
+        			modelo.remove(i);
+        		}
+        	}
         });
         
         
         listaPersonajes.addListSelectionListener(e -> {
             Personaje p = listaPersonajes.getSelectedValue();
+            if (p == null)  
+                return;
+            
             if (p instanceof Villano) {
                 lblNombre.setText("Nombre: " + p.getNombre());
                 lblVida.setText("Vida: " + p.getVida());
+                
                 lblNombre.setVisible(true);
                 lblVida.setVisible(true);
             } else {
@@ -83,9 +126,13 @@ public class PrincipalFrame extends JFrame {
         
         listaPersonajes.addListSelectionListener(e -> {
             Personaje p = listaPersonajes.getSelectedValue();
+            if (p == null)  
+                return;
             modeloPelicula.clear();
             modeloPelicula.addAll(p.obtenerPeliculas());
         });
+        
+       
     }
 
 
@@ -112,6 +159,10 @@ public class PrincipalFrame extends JFrame {
         lista.add(villano);
 
         return lista;
+    }
+    
+    public void añadirPersonaje(Personaje personaje) {
+    	modelo.addElement(personaje);
     }
 
 }

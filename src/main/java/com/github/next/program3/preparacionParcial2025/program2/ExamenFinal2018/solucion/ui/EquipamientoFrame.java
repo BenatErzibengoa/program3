@@ -53,13 +53,14 @@ public class EquipamientoFrame extends JFrame {
         btnVolver.addActionListener(new ActionListener() {
         	public void actionPerformed(ActionEvent e) {
         		principal.setVisible(true);
+        		repaint();
         		dispose();
         	}
         });
         btnVolver.setBounds(157, 120, 89, 23);
         getContentPane().add(btnVolver);
         
-        JLabel lblNewLabel_2 = new JLabel("Soy");
+        JLabel lblNewLabel_2 = new JLabel("Soy "+ aliado.getNombre());
         lblNewLabel_2.setBounds(109, 11, 75, 14);
         getContentPane().add(lblNewLabel_2);
 
