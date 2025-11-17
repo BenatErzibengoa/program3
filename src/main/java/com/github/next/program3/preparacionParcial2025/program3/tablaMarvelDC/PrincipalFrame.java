@@ -10,6 +10,7 @@ import javax.swing.ImageIcon;
 import javax.swing.JFrame;
 import javax.swing.JLabel;
 import javax.swing.JPanel;
+import javax.swing.JScrollPane;
 import javax.swing.border.EmptyBorder;
 import javax.swing.table.DefaultTableCellRenderer;
 import javax.swing.table.DefaultTableModel;
@@ -18,6 +19,9 @@ import java.awt.GridLayout;
 import java.awt.Image;
 
 import javax.swing.JTable;
+import javax.swing.JButton;
+import java.awt.event.ActionListener;
+import java.awt.event.ActionEvent;
 
 
 public class PrincipalFrame extends JFrame {
@@ -26,6 +30,9 @@ public class PrincipalFrame extends JFrame {
 	private JPanel contentPane;
 	private JTable tablaPersonaje;
 	private JTable tablaComic;
+	private JButton btnNewButton;
+	private JButton btnNewButton_1;
+	List<Comic> comics;
 
 	/**
 	 * Launch the application.
@@ -52,40 +59,68 @@ public class PrincipalFrame extends JFrame {
         contentPane = new JPanel();
         contentPane.setBorder(new EmptyBorder(5, 5, 5, 5));
         setContentPane(contentPane);
-        contentPane.setLayout(new GridLayout(2, 1, 0, 50));
+        contentPane.setLayout(null);
 
         tablaComic = new JTable();
 
-        contentPane.add(tablaComic);
+        JScrollPane scrollPane = new JScrollPane(tablaComic);
+        scrollPane.setBounds(5, 5, 578, 410);
+        contentPane.add(scrollPane);
         tablaComic.setRowHeight(30);
 
         tablaPersonaje = new JTable();
-        contentPane.add(tablaPersonaje);
+        JScrollPane scrollPane_1 = new JScrollPane(tablaPersonaje);
+        scrollPane_1.setBounds(5, 465, 578, 410);
+        contentPane.add(scrollPane_1);
 
         // Cargar datos simulados
-        List<Comic> comics = simularLectura();
+        comics = simularLectura();
         
-        // Mostrar la tabla de cómics
-        String[] columnas = {"ID", "Editorial", "Título"};
+        cargarTablaComics();
         
-        DefaultTableModel modelo = new DefaultTableModel(null, columnas);
-
-        for (Comic comic: comics) {
-            Object[] fila = new Object[3];
-            fila[0] = comic.getId();
-            fila[1] = comic.getEditorial();
-            fila[2] = comic.getTitulo();
-            modelo.addRow(fila);
-        }
-
-        tablaComic.setModel(modelo);
+        
+        
+        
+        
+        btnNewButton = new JButton("Añadir Comic");
+        btnNewButton.addActionListener(new ActionListener() {
+        	public void actionPerformed(ActionEvent e) {
+        		NuevoComicFrame frame = new NuevoComicFrame(PrincipalFrame.this);
+        		frame.setVisible(true);
+        		setVisible(false);
+        		        		
+        	}
+        });
+        btnNewButton.setBounds(15, 426, 150, 23);
+        contentPane.add(btnNewButton);
+        
+        btnNewButton_1 = new JButton("Eliminar Comic");
+        btnNewButton_1.addActionListener(new ActionListener() {
+        	public void actionPerformed(ActionEvent e) {
+        		int fila = tablaComic.getSelectedRow();
+                if (fila == -1) {
+                    return;
+                }
+                // Eliminar de la lista
+                comics.remove(fila);
+                // Recargar tabla de cómics
+                cargarTablaComics();
+                // Limpiar tabla de personajes
+                tablaPersonaje.setModel(new DefaultTableModel());
+        	}
+        });
+        btnNewButton_1.setBounds(215, 426, 135, 23);
+        contentPane.add(btnNewButton_1);
 
 
         // Listener: al seleccionar cómic, cargar personajes
         tablaComic.getSelectionModel().addListSelectionListener(e -> {
         	int fila = tablaComic.getSelectedRow();
-            Comic seleccionado = comics.get(fila);
-            cargarTablaPersonajes(seleccionado.getPersonajes());
+        	if(fila != -1) {
+                Comic seleccionado = comics.get(fila);
+                cargarTablaPersonajes(seleccionado.getPersonajes());
+        	}
+
         });
         
         
@@ -134,6 +169,53 @@ public class PrincipalFrame extends JFrame {
 		        return label;
 		    }
 		});
+    }
+
+    
+    public void añadirComic(Comic comic) {
+    	 comics.add(comic);
+    	 cargarTablaComics();
+    	
+    }
+    
+    private void cargarTablaComics() {
+        String[] columnas = {"ID", "Editorial", "Título"};
+        DefaultTableModel nuevoModelo = new DefaultTableModel(null, columnas);
+
+        for (Comic comic : comics) {
+            Object[] fila = { comic.getId(), comic.getEditorial(), comic.getTitulo() };
+            nuevoModelo.addRow(fila);
+        }
+
+        tablaComic.setModel(nuevoModelo);
+
+        // restaurar renderizado de imágenes
+        tablaComic.getColumnModel().getColumn(1).setCellRenderer(new DefaultTableCellRenderer() {
+            @Override
+            public Component getTableCellRendererComponent(JTable table, Object value,
+                    boolean isSelected, boolean hasFocus, int row, int column) {
+
+                JLabel label = (JLabel) super.getTableCellRendererComponent(
+                    table, value, isSelected, hasFocus, row, column
+                );
+
+                ImageIcon iconDC = new ImageIcon("C:/Users/berci/Downloads/dc.png");
+                ImageIcon iconMarvel = new ImageIcon("C:/Users/berci/Downloads/marvel.png");
+
+                if ("DC".equals(value)) {
+                    Image scaled = iconDC.getImage().getScaledInstance(60, 60, Image.SCALE_SMOOTH);
+                    label.setIcon(new ImageIcon(scaled));
+                    label.setText("");
+                } else if ("MARVEL".equals(value)) {
+                    Image scaled = iconMarvel.getImage().getScaledInstance(60, 60, Image.SCALE_SMOOTH);
+                    label.setIcon(new ImageIcon(scaled));
+                    label.setText("");
+                }
+
+                label.setHorizontalAlignment(JLabel.CENTER);
+                return label;
+            }
+        });
     }
 
 
@@ -225,9 +307,10 @@ public class PrincipalFrame extends JFrame {
         comic8.addPersonaje(bruceBanner);
         comic9.addPersonaje(peterParker);
 
-        return Arrays.asList(comic1, comic2, comic3, 
-                                             comic4, comic5, comic6, 
-                                             comic7, comic8, comic9);        
+        return new ArrayList<>(Arrays.asList(
+                comic1, comic2, comic3, comic4, comic5,
+                comic6, comic7, comic8, comic9
+        ));     
 }
 
 
