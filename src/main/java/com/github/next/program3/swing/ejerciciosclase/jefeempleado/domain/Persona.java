@@ -20,6 +20,17 @@ public abstract class Persona {
     }
 
     public String getNombre() {
+    	try {
+			Thread.sleep(100);
+		} catch (InterruptedException e) {
+			// TODO Auto-generated catch block
+			e.printStackTrace();
+		}
         return nombre;
     }
+
+	@Override
+	public String toString() {
+		return "Persona [usuario=" + usuario + ", contraseña=" + contraseña + ", nombre=" + nombre + "]";
+	}
 }
