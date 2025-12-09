@@ -1,0 +1,7 @@
+    private List<Producto> obtenerProductos() {
+        List<Producto> lista = new ArrayList<>();
+        lista.add(new Libro("El Hobbit", 19.99, 5, "J.R.R. Tolkien", 310));
+        lista.add(new Pelicula("Inception", 14.99, 10, "Christopher Nolan", "Ciencia ficción"));
+        lista.add(new Libro("1984", 12.50, 8, "George Orwell", 328));
+        return lista;
+    }
