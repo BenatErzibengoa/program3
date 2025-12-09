@@ -11,7 +11,7 @@ package com.github.next.program3.hilos.ejercicios.cuentabancaria;
  */
 
 public class CuentaBancaria {
-    private double saldo = 1000.0;
+    private double saldo = 0;
     
     /**
      * Método que simula la verificación del saldo
@@ -20,7 +20,7 @@ public class CuentaBancaria {
      */
     public double verificarSaldo(double cantidad) {
     	try {
-			Thread.sleep(1000);
+			Thread.sleep(2);
 		} catch (InterruptedException e) {
 			// TODO Auto-generated catch block
 			e.printStackTrace();
@@ -33,6 +33,12 @@ public class CuentaBancaria {
      * @param cantidad
      * @return void
      */
+    public synchronized void depositar(double cantidad) {
+    	double saldoVerificado = verificarSaldo(cantidad);
+    	if(saldoVerificado >= cantidad) {
+        	saldo += cantidad;
+    	}
+    }
     
 
     /**
@@ -40,6 +46,14 @@ public class CuentaBancaria {
      * @param cantidad
      * @return void
      */
+    public synchronized void retirar(double cantidad) {
+    	double saldoVerificado = verificarSaldo(cantidad);
+    	if(saldoVerificado >= cantidad) {
+        	saldo -= cantidad;
+    	}
+    }
+    
+    
     
     /**
      * Función que obtiene el saldo de la cuenta
@@ -59,7 +73,41 @@ public class CuentaBancaria {
     public static void main(String[] args) {
         CuentaBancaria cuenta = new CuentaBancaria();
 
+        Thread hiloDeposito = new Thread() {
+        	@Override
+            public void run() {
+	            for (int i = 0; i < 1000; i++) {
+	                cuenta.depositar(3);
+	                try {
+	                    Thread.sleep(1);
+	                } catch (InterruptedException e) {
+	                    e.printStackTrace();
+	                }
+	            }
+        	 }
+        };
+
+        Thread hiloRetiro = new Thread(() -> {
+            for (int i = 0; i < 1000; i++) {
+                cuenta.retirar(1);
+                System.out.println(i + " operacion");
+                try {
+                    Thread.sleep(2);
+                } catch (InterruptedException e) {
+                    e.printStackTrace();
+                }
+            }
+        });
         
+        hiloDeposito.start();
+        hiloRetiro.start();
+        
+        try {
+            hiloDeposito.join();
+            hiloRetiro.join();
+        } catch (InterruptedException e) {
+            e.printStackTrace();
+        }
 
         System.out.println("Saldo final: " + cuenta.obtenerSaldo() + " euros.");
     }

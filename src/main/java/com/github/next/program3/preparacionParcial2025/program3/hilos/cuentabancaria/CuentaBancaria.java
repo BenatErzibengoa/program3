@@ -34,12 +34,26 @@ public class CuentaBancaria {
      * @return void
      */
     
+    public void depositarDinero(double cantidad) {
+    	saldo+= cantidad;
+    	verificarSaldo(saldo);
+    }
+    
+    
 
     /**
      * Método retirar dinero de la cuenta. Actualiza el saldo verificado
      * @param cantidad
      * @return void
      */
+    public void retirarDinero(double cantidad) {
+    	if(cantidad <= obtenerSaldo()) {
+    		saldo-= cantidad;
+    	}
+    	verificarSaldo(saldo);
+    }
+
+    
     
     /**
      * Función que obtiene el saldo de la cuenta
@@ -58,9 +72,39 @@ public class CuentaBancaria {
      */
     public static void main(String[] args) {
         CuentaBancaria cuenta = new CuentaBancaria();
-
         
-
+        Thread hiloIngreso = new Thread() {
+        	@Override
+        	public void run() {
+        		for(int i = 0; i < 20; i++) {
+        			System.out.println(i + ". deposito");
+        			cuenta.depositarDinero(100);
+        		}
+        	}
+        };
+        
+        Thread hiloRetirada = new Thread() {
+        	@Override
+        	public void run() {
+        		for(int i = 0; i < 10; i++) {
+        			System.out.println(i + ". retirada");
+        			cuenta.retirarDinero(100);
+        		}
+        	}
+        };
+        
+        hiloIngreso.start();
+        hiloRetirada.start();
+        
+        
+        try {
+			hiloIngreso.join();
+	        hiloRetirada.join();
+		} catch (InterruptedException e) {
+			// TODO Auto-generated catch block
+			e.printStackTrace();
+		}
+        
         System.out.println("Saldo final: " + cuenta.obtenerSaldo() + " euros.");
     }
 }

@@ -70,7 +70,7 @@ public class UserManagerFrame extends JFrame {
         listModel.clear();
         //!!! MUY IMPORTANTE!!!
         //Algunos me habeis comentado que .addAll os da error. Esto se debe a que este metodo se introdujo en java a partir 
-        //de una version y que vuestra version es anterior a esa version. Si os pasa eso, reemplazad esa linea con el siguiente codigo:
+        //de una version y que vuestra version es anterior a esa version. Si os pasa eso, reemplazad esa linea con las siguientes lineas:
         //List<User> usuarios = Database.getUsers();
         //for (User u: usuarios){
         //	listModel.addElement(u);
