@@ -126,7 +126,7 @@ public class VentanaPrincipal extends JFrame {
 				int index=listaPersonajes.getSelectedIndex();
 				Personaje p= listaPersonajes.getSelectedValue();
 				if(p instanceof Jedi) {
-					btnVerEquipo.setEnabled(index != -1);
+					btnVerEquipo.setEnabled(true);
 					Jedi j=(Jedi)p;
 					lblNombre.setText(j.getNombre());
 					lblVida.setText(String.valueOf(j.getVida()));
@@ -142,8 +142,6 @@ public class VentanaPrincipal extends JFrame {
 					lblPoderOscuro.setVisible(true);
 					lblPoderOscuro.setText(String.valueOf(s.getPoderOscuro()));
 					btnVerEquipo.setEnabled(false);
-					
-					
 				}
 				else if(p instanceof Mercenario) {
 					Mercenario m=(Mercenario)p;
