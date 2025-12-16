@@ -60,17 +60,35 @@ public class Recursividad {
 		}
 	}
 	
+	public static int pasosCollatz(int n) {
+		if(n == 1) {
+			return 0;
+		}
+		else if (n % 2 == 0){
+			return 1 + pasosCollatz(n/2);
+		}
+		else {
+			return 1 + pasosCollatz(3*n + 1);
+		}
+	}
 	
 	
 	
 	public static void main(String[] args) {
 		// TODO Auto-generated method stub
+		System.out.println("##################");
 		System.out.println("Contar hasta 5: " + contarHastaN(5));
+		System.out.println("##################\n");
+
 		
+		System.out.println("##################");
 		System.out.println("Longitud");
 		System.out.println("hola --> " +longitud("hola"));
 		System.out.println("12345678 --> "+longitud("12345678"));
+		System.out.println("##################\n");
+
 		
+		System.out.println("##################");
 		System.out.println("Contiene [0,1,2,3,4,5] 0,1,2,3,4,5?");
 		int[] arr = {0,1,2,3,4,5};
 		for(int i = 0; i < arr.length; i++) {
@@ -78,13 +96,25 @@ public class Recursividad {
 		}
 		System.out.println("Contiene [0,1,2,3,4,5] 6?");
 		System.out.println(contiene(arr, 6, 0));
-		
+		System.out.println("##################\n");
+
+		System.out.println("##################");
 		System.out.println("Imprimir hasta 10");
 		inprimirHastaN(10);
+		System.out.println("##################\n");
 
-		System.out.println("Contar vocales (aeioutttttpppppqqqqqxxxxyyyyzzzz) --> 5 vocales:");
-		System.out.println(contarVocales("aeiouppñpplpñpplppllñpñp"));
-		
+		System.out.println("##################");
+		System.out.println("Contar vocales:");
+		System.out.println("(aeioutttttpppppqqqqqxxxxyyyyzzzz) --> " + contarVocales("aeiouppñpplpñpplppllñpñp"));
+		System.out.println("##################\n");
+
+		System.out.println("Pasos Collatz:");		
+		System.out.println("Pasos para n = 6: " + pasosCollatz(6));
+		System.out.println("Pasos para n = 7: " + pasosCollatz(7));
+		System.out.println("Pasos para n = 8: " + pasosCollatz(8));
+		System.out.println("Pasos para n = 11: " + pasosCollatz(11));
+
+
 
 		
 
